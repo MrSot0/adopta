@@ -1,0 +1,80 @@
+/* Adopta — tokens de diseño (fuente: docs/design-tokens.json) */
+:root {
+  --surface-100: 251 248 243;
+  --surface-200: 242 236 226;
+  --surface-300: 255 255 255;
+  --line: 227 219 206;
+  --line-strong: 140 131 120;
+  --ink: 30 42 38;
+  --muted: 94 107 102;
+  --brand: 31 111 92;
+  --brand-strong: 23 86 74;
+  --brand-soft: 220 239 232;
+  --on-brand: 255 255 255;
+  --accent: 184 78 37;
+  --accent-strong: 150 61 27;
+  --accent-soft: 248 227 216;
+  --on-accent: 255 255 255;
+  --success: 30 122 70;
+  --success-soft: 221 241 228;
+  --warning: 161 92 7;
+  --warning-soft: 251 235 207;
+  --danger: 180 35 24;
+  --danger-soft: 251 225 222;
+  --info: 36 89 168;
+  --info-soft: 222 232 247;
+}
+
+.dark {
+  --surface-100: 20 26 24;
+  --surface-200: 30 38 35;
+  --surface-300: 38 48 44;
+  --line: 51 64 59;
+  --line-strong: 125 140 134;
+  --ink: 238 242 239;
+  --muted: 163 177 171;
+  --brand: 95 194 166;
+  --brand-strong: 134 214 191;
+  --brand-soft: 28 58 49;
+  --on-brand: 15 26 22;
+  --accent: 240 138 93;
+  --accent-strong: 246 169 131;
+  --accent-soft: 61 37 25;
+  --on-accent: 26 15 10;
+  --success: 92 201 138;
+  --success-soft: 23 56 38;
+  --warning: 232 176 75;
+  --warning-soft: 58 42 14;
+  --danger: 242 118 107;
+  --danger-soft: 61 26 23;
+  --info: 122 167 240;
+  --info-soft: 24 38 61;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --surface-100: 20 26 24;
+    --surface-200: 30 38 35;
+    --surface-300: 38 48 44;
+    --line: 51 64 59;
+    --line-strong: 125 140 134;
+    --ink: 238 242 239;
+    --muted: 163 177 171;
+    --brand: 95 194 166;
+    --brand-strong: 134 214 191;
+    --brand-soft: 28 58 49;
+    --on-brand: 15 26 22;
+    --accent: 240 138 93;
+    --accent-strong: 246 169 131;
+    --accent-soft: 61 37 25;
+    --on-accent: 26 15 10;
+    --success: 92 201 138;
+    --success-soft: 23 56 38;
+    --warning: 232 176 75;
+    --warning-soft: 58 42 14;
+    --danger: 242 118 107;
+    --danger-soft: 61 26 23;
+    --info: 122 167 240;
+    --info-soft: 24 38 61;
+  }
+}

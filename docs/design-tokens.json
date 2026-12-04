@@ -1,0 +1,51 @@
+{"name": "Adopta", "version": 1,
+"color": {"themes": [{"id": "light", "name": "Claro"}, {"id": "dark", "name": "Oscuro"}],
+ "tokens": [
+  {"name": "surface-100", "value": {"light": "#FBF8F3", "dark": "#141A18"}, "usage": "Fondo de página. Crema cálido: evita el blanco clínico."},
+  {"name": "surface-200", "value": {"light": "#F2ECE2", "dark": "#1E2623"}, "usage": "Tarjetas de mascota, paneles, filas alternas."},
+  {"name": "surface-300", "value": {"light": "#FFFFFF", "dark": "#26302C"}, "usage": "Campos de formulario, modales, elementos elevados."},
+  {"name": "line", "value": {"light": "#E3DBCE", "dark": "#33403B"}, "usage": "Bordes de tarjeta y separadores (decorativos)."},
+  {"name": "line-strong", "value": {"light": "#8C8378", "dark": "#7D8C86"}, "usage": "Borde de inputs y controles: 3:1 sobre surface-100 y surface-300."},
+  {"name": "ink", "value": {"light": "#1E2A26", "dark": "#EEF2EF"}, "usage": "Texto principal sobre cualquier surface."},
+  {"name": "muted", "value": {"light": "#5E6B66", "dark": "#A3B1AB"}, "usage": "Texto secundario: fechas, metadatos, ayudas. ≥4.5:1 sobre surface-100 y surface-200."},
+  {"name": "brand", "value": {"light": "#1F6F5C", "dark": "#5FC2A6"}, "usage": "Verde bosque: identidad, confianza y cuidado. Botón primario, enlaces, navegación activa."},
+  {"name": "brand-strong", "value": {"light": "#17564A", "dark": "#86D6BF"}, "usage": "Hover y pressed de brand."},
+  {"name": "brand-soft", "value": {"light": "#DCEFE8", "dark": "#1C3A31"}, "usage": "Fondo de chips de estado 'disponible', banners informativos de marca."},
+  {"name": "on-brand", "value": {"light": "#FFFFFF", "dark": "#0F1A16"}, "usage": "Texto sobre brand (6:1 claro, 8:1 oscuro)."},
+  {"name": "accent", "value": {"light": "#B84E25", "dark": "#F08A5D"}, "usage": "Terracota: calidez y acción. Solo para el CTA principal 'Quiero adoptar' / 'Donar' y destacados puntuales."},
+  {"name": "accent-strong", "value": {"light": "#963D1B", "dark": "#F6A983"}, "usage": "Hover y pressed de accent."},
+  {"name": "accent-soft", "value": {"light": "#F8E3D8", "dark": "#3D2519"}, "usage": "Fondo de la franja de donaciones y de tarjetas destacadas."},
+  {"name": "on-accent", "value": {"light": "#FFFFFF", "dark": "#1A0F0A"}, "usage": "Texto sobre accent (5:1 claro, 7:1 oscuro)."},
+  {"name": "success", "value": {"light": "#1E7A46", "dark": "#5CC98A"}, "usage": "Adopción concretada, foto de seguimiento recibida a tiempo."},
+  {"name": "success-soft", "value": {"light": "#DDF1E4", "dark": "#173826"}, "usage": "Fondo de avisos de éxito; texto en success encima."},
+  {"name": "warning", "value": {"light": "#A15C07", "dark": "#E8B04B"}, "usage": "Seguimiento pendiente: falta la foto del día, cita por confirmar."},
+  {"name": "warning-soft", "value": {"light": "#FBEBCF", "dark": "#3A2A0E"}, "usage": "Fondo de avisos de seguimiento pendiente."},
+  {"name": "danger", "value": {"light": "#B42318", "dark": "#F2766B"}, "usage": "Seguimiento vencido, denuncia de maltrato, acciones destructivas. Nunca decorativo."},
+  {"name": "danger-soft", "value": {"light": "#FBE1DE", "dark": "#3D1A17"}, "usage": "Fondo de alertas de caso y tickets críticos."},
+  {"name": "info", "value": {"light": "#2459A8", "dark": "#7AA7F0"}, "usage": "Soporte: tickets, mensajes del equipo, rol Soporte."},
+  {"name": "info-soft", "value": {"light": "#DEE8F7", "dark": "#18263D"}, "usage": "Fondo de mensajes de soporte y chips de ticket abierto."}
+ ]},
+"type": {
+ "families": {"display": "\"Nunito\", system-ui, sans-serif", "sans": "\"Nunito Sans\", system-ui, sans-serif"},
+ "groups": [
+  {"name": "Títulos", "family": "display", "styles": [
+   {"name": "display", "fontSize": "48px", "lineHeight": "52px", "fontWeight": 800},
+   {"name": "h1", "fontSize": "32px", "lineHeight": "38px", "fontWeight": 800},
+   {"name": "h2", "fontSize": "22px", "lineHeight": "28px", "fontWeight": 700}]},
+  {"name": "Texto", "family": "sans", "styles": [
+   {"name": "body", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 400},
+   {"name": "body-strong", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 700},
+   {"name": "small", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400},
+   {"name": "label", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 700}]}]},
+"spacing": {"tokens": [
+ {"name": "space-1", "value": "4px", "usage": "Separación icono–texto."},
+ {"name": "space-2", "value": "8px", "usage": "Padding de chips, gaps pequeños."},
+ {"name": "space-4", "value": "16px", "usage": "Padding de tarjeta y botones."},
+ {"name": "space-6", "value": "24px", "usage": "Separación entre tarjetas del listado."},
+ {"name": "space-8", "value": "32px", "usage": "Separación entre secciones."},
+ {"name": "space-12", "value": "48px", "usage": "Márgenes de página en escritorio."}]},
+"radius": {"tokens": [
+ {"name": "radius-sm", "value": "6px", "usage": "Inputs y chips cuadrados."},
+ {"name": "radius-md", "value": "12px", "usage": "Botones y fotos dentro de tarjeta."},
+ {"name": "radius-lg", "value": "20px", "usage": "Tarjetas de mascota y modales."},
+ {"name": "radius-full", "value": "999px", "usage": "Avatares, chips de estado, botones pill."}]}}
