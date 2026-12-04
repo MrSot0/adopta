@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-10 sm:px-6">
+    <div>
+      <Logo />
+      <p class="mt-2 text-sm text-muted">Mascotas que encuentran hogar, con seguimiento y comunidad.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+        <li><a href="/reportar" class="text-danger">Reportar maltrato</a></li>
+        <li><a href="/soporte" class="text-ink">Soporte</a></li>
+        <li><a href="/privacidad" class="text-ink">Privacidad</a></li>
+      </ul>
+    </nav>
+    <p class="w-full text-sm text-muted">© {anio} Adopta. Proyecto sin fines de lucro.</p>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/home/Hero.astro';
+import QueEsAdopta from '../components/home/QueEsAdopta.astro';
+import MascotasCerca from '../components/home/MascotasCerca.astro';
+import Faq from '../components/home/Faq.astro';
+import Donar from '../components/home/Donar.astro';
+---
+
+<Layout title="Adopta — Mascotas en adopción cerca de ti">
+  <Navbar />
+  <main id="contenido">
+    <Hero />
+    <QueEsAdopta />
+    <MascotasCerca />
+    <Faq />
+    <Donar />
+  </main>
+  <Footer />
+</Layout>

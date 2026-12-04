@@ -1,0 +1,211 @@
+---
+/**
+ * Navbar responsivo: un único <nav>. Si los enlaces no caben se muestran en un
+ * popover nativo; si caben, en línea. No hay breakpoint fijo: un script mide la fila.
+ */
+import Logo from './Logo.astro';
+import { enlacesNav } from '../data/navegacion';
+---
+
+<header class="site-header sticky top-0 z-40 border-b border-line bg-surface-100/95 backdrop-blur">
+  <div class="header-inner mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+    <Logo />
+
+    <nav class="site-nav ms-auto" aria-label="Principal">
+      <button
+        class="menu-button btn btn-ghost"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span>Menú</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu rounded-lg border border-line bg-surface-300 p-2 text-ink" popover="auto">
+        {
+          enlacesNav.map((enlace) => (
+            <li>
+              <a class="nav-link" href={enlace.href}>
+                {enlace.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-actions">
+          <a class="nav-link" href="/ingresar">Ingresar</a>
+          <a class="btn btn-accent" href="/dar-en-adopcion">Dar en adopción</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Mantener medible el ancho natural de la fila */
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-link:hover {
+    background: var(--surface-200);
+  }
+
+  .nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  /* Diseño estrecho: menú en popover anclado al botón */
+  .site-header {
+    .menu-button {
+      anchor-name: --menu-button;
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: auto;
+      /* Fallback sin anchor positioning: aproximadamente el alto del header */
+      inset-block-start: 4.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(80dvw, 20rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin: 0.5rem 0 0;
+      overflow: auto;
+    }
+  }
+
+  /* Oculta el popover antes de que cargue el polyfill en navegadores antiguos */
+  @supports not selector(:popover-open) {
+    [popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  /* Diseño ancho: la misma lista en línea */
+  .site-header.is-wide {
+    .menu-button {
+      display: none;
+    }
+
+    .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-menu::backdrop {
+      display: none;
+    }
+
+    .nav-actions {
+      flex-direction: row;
+      align-items: center;
+      margin: 0 0 0 0.5rem;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  .is-measuring * {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu:is(:popover-open, .\:popover-open) {
+      transition: opacity 0.15s, translate 0.15s, display 0.15s, overlay 0.15s;
+      transition-behavior: allow-discrete;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .site-menu {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>
+
+<script>
+  // Carga el polyfill de popover solo si el navegador no lo soporta.
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = header?.querySelector<HTMLElement>('.site-menu');
+
+  if (header && inner && menu) {
+    let lastWidth = 0;
+
+    const update = () => {
+      const width = header.clientWidth;
+      const isWide = header.classList.contains('is-wide');
+      // Colapsado: solo vuelve a medir si el header creció (evita parpadeo al encoger).
+      if (!isWide && width <= lastWidth) {
+        lastWidth = width;
+        return;
+      }
+      lastWidth = width;
+
+      const wasOpen = menu.matches(':popover-open');
+      header.classList.add('is-measuring', 'is-wide');
+      menu.removeAttribute('popover');
+
+      const fits = inner.scrollWidth <= inner.clientWidth;
+      if (!fits) {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen) menu.showPopover();
+      }
+      requestAnimationFrame(() => header.classList.remove('is-measuring'));
+    };
+
+    // Cierra el menú al elegir un enlace (navegación dentro de la página).
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a') && menu.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    });
+
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    observer.observe(menu);
+    update();
+  }
+</script>

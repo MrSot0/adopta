@@ -1,0 +1,59 @@
+---
+import type { Mascota } from '../../data/mascotas';
+
+interface Props {
+  mascota: Mascota;
+}
+
+const { mascota } = Astro.props;
+const fondo = mascota.especie === 'gato' ? 'bg-accent-soft' : 'bg-brand-soft';
+---
+
+<article class="tarjeta group flex flex-col overflow-hidden rounded-lg border border-line bg-surface-100">
+  {
+    mascota.foto ? (
+      <img
+        src={mascota.foto}
+        alt={`${mascota.nombre}, ${mascota.especie} en adopción`}
+        width="400"
+        height="300"
+        loading="lazy"
+        class="aspect-4/3 w-full object-cover"
+      />
+    ) : (
+      <div class:list={['grid aspect-4/3 place-items-center', fondo]} aria-hidden="true">
+        <span class="font-display text-6xl font-extrabold text-ink/30">{mascota.nombre[0]}</span>
+      </div>
+    )
+  }
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex items-baseline justify-between gap-2">
+      <h3 class="text-xl font-bold">
+        <a href={`/mascotas/${mascota.id}`} class="no-underline after:absolute after:inset-0">{mascota.nombre}</a>
+      </h3>
+      <span class="text-sm text-muted">a {mascota.distanciaKm.toLocaleString('es')} km</span>
+    </div>
+    <p class="text-muted">
+      <span class="capitalize">{mascota.especie}</span> · {mascota.sexo} · {mascota.edad} · {mascota.tamano}
+    </p>
+    <ul class="mt-auto flex flex-wrap gap-2" aria-label="Características">
+      {mascota.rasgos.map((rasgo) => <li class="rounded-full bg-surface-200 px-3 py-1 text-sm font-bold">{rasgo}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .tarjeta {
+    position: relative;
+  }
+  .tarjeta:hover {
+    border-color: var(--line-strong);
+  }
+  .tarjeta:focus-within {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+  .tarjeta a:focus-visible {
+    outline: none;
+  }
+</style>

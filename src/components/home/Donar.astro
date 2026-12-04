@@ -1,0 +1,37 @@
+---
+/** Sección 5 — Donar. Los montos y enlaces son de ejemplo hasta integrar un medio de pago. */
+const montos = [
+  { valor: '5', detalle: 'Cubre el alojamiento de las fotos de seguimiento de una adopción.' },
+  { valor: '15', detalle: 'Sostiene una semana de atención de soporte.' },
+  { valor: '30', detalle: 'Ayuda a mantener la plataforma en línea un mes.' },
+];
+---
+
+<section id="donar" aria-labelledby="donar-titulo">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-10 rounded-lg bg-accent-soft p-8 sm:p-12 md:grid-cols-[1fr_1.2fr] md:items-center">
+      <div>
+        <h2 id="donar-titulo" class="text-3xl font-extrabold sm:text-4xl">Adopta vive de tu apoyo</h2>
+        <p class="mt-4 text-lg text-ink">
+          No cobramos por adoptar ni mostramos publicidad. Las donaciones pagan los servidores, el almacenamiento de fotos y al
+          equipo que da seguimiento a los casos.
+        </p>
+        <p class="mt-4 text-muted">Publicaremos en qué se usa cada aporte.</p>
+      </div>
+
+      <div>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          {
+            montos.map((monto) => (
+              <li class="flex flex-col rounded-lg border border-line bg-surface-100 p-5">
+                <span class="font-display text-3xl font-extrabold text-accent">${monto.valor}</span>
+                <span class="mt-2 text-sm text-muted">{monto.detalle}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn-accent mt-6 w-full sm:w-auto" href="/donar">Donar ahora</a>
+      </div>
+    </div>
+  </div>
+</section>

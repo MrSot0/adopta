@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<a href="/" class:list={['inline-flex items-center gap-2 font-display text-2xl font-extrabold text-ink no-underline', className]}>
+  <svg aria-hidden="true" viewBox="0 0 32 32" class="size-8">
+    <rect width="32" height="32" rx="8" class="fill-brand" />
+    <circle cx="16" cy="19" r="6" class="fill-surface-100" />
+    <circle cx="9" cy="12" r="3" class="fill-surface-100" />
+    <circle cx="16" cy="9" r="3" class="fill-surface-100" />
+    <circle cx="23" cy="12" r="3" class="fill-surface-100" />
+  </svg>
+  Adopta
+</a>

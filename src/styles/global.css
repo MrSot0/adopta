@@ -1,0 +1,219 @@
+/* Adopta — estilos globales y tokens (fuente de valores: docs/design-tokens.json) */
+@import "tailwindcss";
+
+/* 1. Valores crudos de la paleta, claro y oscuro */
+:root {
+  --surface-100-light: #FBF8F3;
+  --surface-100-dark: #141A18;
+  --surface-200-light: #F2ECE2;
+  --surface-200-dark: #1E2623;
+  --surface-300-light: #FFFFFF;
+  --surface-300-dark: #26302C;
+  --line-light: #E3DBCE;
+  --line-dark: #33403B;
+  --line-strong-light: #8C8378;
+  --line-strong-dark: #7D8C86;
+  --ink-light: #1E2A26;
+  --ink-dark: #EEF2EF;
+  --muted-light: #5E6B66;
+  --muted-dark: #A3B1AB;
+  --brand-light: #1F6F5C;
+  --brand-dark: #5FC2A6;
+  --brand-strong-light: #17564A;
+  --brand-strong-dark: #86D6BF;
+  --brand-soft-light: #DCEFE8;
+  --brand-soft-dark: #1C3A31;
+  --on-brand-light: #FFFFFF;
+  --on-brand-dark: #0F1A16;
+  --accent-light: #B84E25;
+  --accent-dark: #F08A5D;
+  --accent-strong-light: #963D1B;
+  --accent-strong-dark: #F6A983;
+  --accent-soft-light: #F8E3D8;
+  --accent-soft-dark: #3D2519;
+  --on-accent-light: #FFFFFF;
+  --on-accent-dark: #1A0F0A;
+  --success-light: #1E7A46;
+  --success-dark: #5CC98A;
+  --success-soft-light: #DDF1E4;
+  --success-soft-dark: #173826;
+  --warning-light: #A15C07;
+  --warning-dark: #E8B04B;
+  --warning-soft-light: #FBEBCF;
+  --warning-soft-dark: #3A2A0E;
+  --danger-light: #B42318;
+  --danger-dark: #F2766B;
+  --danger-soft-light: #FBE1DE;
+  --danger-soft-dark: #3D1A17;
+  --info-light: #2459A8;
+  --info-dark: #7AA7F0;
+  --info-soft-light: #DEE8F7;
+  --info-soft-dark: #18263D;
+}
+
+/* 2. Tokens activos: claro por defecto, oscuro según el sistema.
+      La media query es el fallback para navegadores sin light-dark(). */
+:root {
+  --surface-100: var(--surface-100-light);
+  --surface-200: var(--surface-200-light);
+  --surface-300: var(--surface-300-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --brand: var(--brand-light);
+  --brand-strong: var(--brand-strong-light);
+  --brand-soft: var(--brand-soft-light);
+  --on-brand: var(--on-brand-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-soft: var(--accent-soft-light);
+  --on-accent: var(--on-accent-light);
+  --success: var(--success-light);
+  --success-soft: var(--success-soft-light);
+  --warning: var(--warning-light);
+  --warning-soft: var(--warning-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --info: var(--info-light);
+  --info-soft: var(--info-soft-light);
+
+  @media (prefers-color-scheme: dark) {
+    --surface-100: var(--surface-100-dark);
+    --surface-200: var(--surface-200-dark);
+    --surface-300: var(--surface-300-dark);
+    --line: var(--line-dark);
+    --line-strong: var(--line-strong-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --brand: var(--brand-dark);
+    --brand-strong: var(--brand-strong-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --on-brand: var(--on-brand-dark);
+    --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --on-accent: var(--on-accent-dark);
+    --success: var(--success-dark);
+    --success-soft: var(--success-soft-dark);
+    --warning: var(--warning-dark);
+    --warning-soft: var(--warning-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --info: var(--info-dark);
+    --info-soft: var(--info-soft-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --surface-100: light-dark(var(--surface-100-light), var(--surface-100-dark));
+    --surface-200: light-dark(var(--surface-200-light), var(--surface-200-dark));
+    --surface-300: light-dark(var(--surface-300-light), var(--surface-300-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-strong: light-dark(var(--brand-strong-light), var(--brand-strong-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --on-brand: light-dark(var(--on-brand-light), var(--on-brand-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --success-soft: light-dark(var(--success-soft-light), var(--success-soft-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --warning-soft: light-dark(var(--warning-soft-light), var(--warning-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --info: light-dark(var(--info-light), var(--info-dark));
+    --info-soft: light-dark(var(--info-soft-light), var(--info-soft-dark));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--brand);
+}
+
+/* 3. Tokens expuestos a Tailwind: bg-brand, text-on-brand, border-line, bg-warning-soft... */
+@theme inline {
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-surface-300: var(--surface-300);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-display: "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+}
+
+@layer base {
+  html {
+    background: var(--surface-100);
+    color: var(--ink);
+    scroll-padding-block-start: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+/* Botones reutilizables */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .btn-primary { background: var(--brand); color: var(--on-brand); }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-accent { background: var(--accent); color: var(--on-accent); }
+  .btn-accent:hover { background: var(--accent-strong); }
+  .btn-ghost { border: 2px solid var(--line-strong); color: var(--ink); }
+  .btn-ghost:hover { background: var(--surface-200); }
+  @media (forced-colors: active) {
+    .btn { border: 2px solid ButtonText; }
+  }
+}
