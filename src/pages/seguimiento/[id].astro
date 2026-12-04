@@ -1,0 +1,120 @@
+---
+import { Camera, BellRing, Flag, Check, Clock } from '@lucide/astro';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Estado from '../../components/Estado.astro';
+import { seguimientos, type Seguimiento } from '../../data/seguimientos';
+import { buscarMascota } from '../../data/mascotas';
+
+export function getStaticPaths() {
+  return seguimientos.map((seguimiento) => ({ params: { id: seguimiento.id }, props: { seguimiento } }));
+}
+
+interface Props {
+  seguimiento: Seguimiento;
+}
+const { seguimiento: s } = Astro.props;
+const mascota = buscarMascota(s.mascotaId)!;
+const completado = s.estado === 'completado';
+const dia = Math.min(s.diaActual, s.totalDias);
+const tono = { 'al-dia': 'ok', pendiente: 'pendiente', vencido: 'alerta', completado: 'ok' } as const;
+const texto = { 'al-dia': 'Al día', pendiente: 'Falta la foto de hoy', vencido: 'Seguimiento atrasado', completado: 'Primeras 2 semanas completas' };
+---
+
+<PanelLayout title={`Seguimiento de ${mascota.nombre}`} rol="usuario" nombre="Lucía M.">
+  <header class="flex flex-col gap-5 sm:flex-row sm:items-center">
+    <img src={mascota.foto} alt="" width="160" height="160" class="h-24 w-24 rounded-3xl object-cover shadow-md" />
+    <div class="flex-1">
+      <h1 class="font-display text-4xl font-bold text-slate-900">Seguimiento de {mascota.nombre}</h1>
+      <p class="text-slate-600">Con {s.adoptante} desde el {s.inicio} · dio en adopción {s.anterior}</p>
+    </div>
+    <Estado tono={tono[s.estado]}>{texto[s.estado]}</Estado>
+  </header>
+
+  <section class="tarjeta p-6" aria-label="Progreso">
+    <div class="flex items-baseline justify-between">
+      <p class="font-display text-xl font-bold text-slate-900">Día {dia} de {s.totalDias}</p>
+      <p class="text-sm text-slate-500">Mínimo una foto al día</p>
+    </div>
+    <ol class="mt-4 grid grid-cols-7 gap-2 sm:grid-cols-14" aria-label="Días del seguimiento">
+      {
+        Array.from({ length: s.totalDias }, (_, i) => {
+          const n = i + 1;
+          const tieneFoto = s.fotos.some((f) => f.dia === n && f.foto) || completado;
+          const esHoy = n === s.diaActual && !completado;
+          return (
+            <li
+              class:list={[
+                'grid aspect-square place-items-center rounded-xl text-sm font-bold',
+                tieneFoto && 'bg-coral-sunset text-slate-900',
+                esHoy && 'border-2 border-dashed border-coral-ember bg-coral-mist text-coral-ember',
+                !tieneFoto && !esHoy && 'bg-slate-100 text-slate-500',
+              ]}
+            >
+              <span class="sr-only">Día {n}: {tieneFoto ? 'con foto' : esHoy ? 'hoy, sin foto' : 'pendiente'}</span>
+              <span aria-hidden="true">{n}</span>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  {
+    completado ? (
+      <section class="tarjeta flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ok-soft text-ok"><Check class="h-6 w-6" aria-hidden="true" /></span>
+        <p class="flex-1 text-slate-700">Las primeras dos semanas terminaron. Ahora puedes pedir fotos cuando quieras.</p>
+        <button type="button" class="btn btn-primario"><BellRing class="h-5 w-5" aria-hidden="true" />Pedir una foto</button>
+      </section>
+    ) : (
+      <div class="grid gap-6 md:grid-cols-2">
+        <!-- Vista de la familia adoptante -->
+        <form class="tarjeta space-y-4 p-6" action="#" method="post" enctype="multipart/form-data">
+          <h2 class="font-display text-xl font-bold text-slate-900">Subir la foto de hoy</h2>
+          <p class="text-sm text-slate-600">Lo ve {s.adoptante}, la familia adoptante.</p>
+          <label class="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-coral-sunset bg-coral-mist/50 px-4 py-8 text-center">
+            <Camera class="h-8 w-8 text-coral-ember" aria-hidden="true" />
+            <span class="font-semibold text-slate-900">Toma o elige una foto</span>
+            <input type="file" name="foto" accept="image/*" capture="environment" required class="text-sm" />
+          </label>
+          <label class="etiqueta">
+            Nota (opcional)
+            <input type="text" name="nota" placeholder="¿Cómo estuvo el día?" class="campo" />
+          </label>
+          <button type="submit" class="btn btn-coral w-full">Enviar foto</button>
+        </form>
+
+        <!-- Vista de quien dio en adopción -->
+        <div class="tarjeta space-y-4 p-6">
+          <h2 class="font-display text-xl font-bold text-slate-900">¿Te preocupa algo?</h2>
+          <p class="text-sm text-slate-600">Lo ve {s.anterior}, quien dio en adopción.</p>
+          <button type="button" class="btn btn-contorno w-full"><BellRing class="h-5 w-5" aria-hidden="true" />Pedir una foto ahora</button>
+          <p class="flex gap-2 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+            <Clock class="mt-0.5 h-4 w-4 flex-none" aria-hidden="true" />
+            Si pasan 2 días sin foto, soporte recibe una alerta automática.
+          </p>
+          <a href={`/reportar?mascota=${mascota.id}`} class="btn w-full text-alerta hover:bg-alerta-soft"><Flag class="h-5 w-5" aria-hidden="true" />Reportar un problema</a>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    s.fotos.length > 0 && (
+      <section aria-labelledby="fotos-titulo">
+        <h2 id="fotos-titulo" class="font-display text-2xl font-bold text-slate-900">Fotos</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {s.fotos.filter((f) => f.foto).reverse().map((f) => (
+            <li class="tarjeta overflow-hidden">
+              <img src={f.foto} alt={`${mascota.nombre} el día ${f.dia}`} width="400" height="400" loading="lazy" class="aspect-square w-full object-cover" />
+              <div class="p-4">
+                <p class="text-sm font-semibold text-slate-900">Día {f.dia} · {f.fecha}</p>
+                {f.nota && <p class="mt-1 text-sm text-slate-600">{f.nota}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</PanelLayout>

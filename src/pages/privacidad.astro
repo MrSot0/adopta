@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const secciones = [
+  {
+    titulo: 'Qué datos guardamos',
+    texto: 'Tu nombre, correo electrónico y teléfono; las mascotas que publicas o adoptas; las fotos de seguimiento y los mensajes que envías desde la app.',
+  },
+  {
+    titulo: 'Para qué los usamos',
+    texto: 'Para coordinar encuentros y adopciones, enviar recordatorios del seguimiento y atender tickets de soporte. También para poder actuar ante un posible caso de maltrato.',
+  },
+  {
+    titulo: 'Quién puede verlos',
+    texto: 'Tu teléfono y correo nunca se muestran públicamente. Solo el equipo de soporte y los administradores pueden verlos, y cada acceso queda registrado.',
+  },
+  {
+    titulo: 'Denuncias de maltrato',
+    texto: 'Si hay una denuncia fundada, podemos compartir los datos de contacto de las personas involucradas con las autoridades competentes. Es la razón por la que pedimos datos verificables al registrarte.',
+  },
+  {
+    titulo: 'Tus derechos',
+    texto: 'Puedes pedir una copia de tus datos, corregirlos o eliminar tu cuenta desde soporte. Los registros ligados a una denuncia abierta se conservan hasta que el caso se cierre.',
+  },
+];
+---
+
+<Layout title="Privacidad y datos">
+  <PageHeader antetitulo="Transparencia" titulo="Privacidad y uso de datos">
+    <p>Texto provisional: debe revisarlo una persona con conocimiento legal antes de publicar.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12">
+    <div class="mx-auto max-w-3xl space-y-6">
+      {
+        secciones.map((s) => (
+          <article class="tarjeta p-7">
+            <h2 class="font-display text-2xl font-bold text-slate-900">{s.titulo}</h2>
+            <p class="mt-2 leading-relaxed text-slate-700">{s.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,115 @@
+---
+import { Camera, Info } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Layout title="Dar en adopción" description="Publica a tu mascota para encontrarle un hogar responsable.">
+  <PageHeader antetitulo="Publicar mascota" titulo="Dar en adopción">
+    <p>Cuéntanos todo lo que una familia necesita saber. Mientras más completa la ficha, más rápido encontrará hogar.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12">
+    <form class="mx-auto max-w-3xl space-y-8" action="#" method="post" enctype="multipart/form-data">
+      <fieldset class="tarjeta space-y-5 p-7">
+        <legend class="float-left mb-2 w-full font-display text-2xl font-bold text-slate-900">1. Datos básicos</legend>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="etiqueta">
+            Nombre
+            <input type="text" name="nombre" required class="campo" />
+          </label>
+          <label class="etiqueta">
+            Especie
+            <select name="especie" required class="campo">
+              <option value="">Elige una opción</option>
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+              <option value="otro">Otro</option>
+            </select>
+          </label>
+          <label class="etiqueta">
+            Edad aproximada
+            <input type="text" name="edad" required placeholder="Ej.: 2 años, 6 meses" class="campo" />
+          </label>
+          <label class="etiqueta">
+            Sexo
+            <select name="sexo" required class="campo">
+              <option value="">Elige una opción</option>
+              <option value="hembra">Hembra</option>
+              <option value="macho">Macho</option>
+            </select>
+          </label>
+          <label class="etiqueta">
+            Tamaño
+            <select name="tamano" required class="campo">
+              <option value="">Elige una opción</option>
+              <option>Pequeño</option>
+              <option>Mediano</option>
+              <option>Grande</option>
+            </select>
+          </label>
+          <label class="etiqueta">
+            Zona
+            <input type="text" name="zona" required placeholder="Barrio o sector" class="campo" />
+            <span class="ayuda block font-normal">Solo mostramos la zona aproximada, nunca tu dirección.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tarjeta space-y-5 p-7">
+        <legend class="float-left mb-2 w-full font-display text-2xl font-bold text-slate-900">2. Salud y convivencia</legend>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <p class="etiqueta">Salud</p>
+            <div class="mt-2 space-y-2">
+              {['Vacunas al día', 'Esterilizado/a', 'Desparasitado/a'].map((s) => (
+                <label class="flex min-h-11 items-center gap-3 text-slate-700"><input type="checkbox" name="salud" value={s} class="h-5 w-5" />{s}</label>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p class="etiqueta">Convive bien con</p>
+            <div class="mt-2 space-y-2">
+              {['Niños', 'Perros', 'Gatos'].map((s) => (
+                <label class="flex min-h-11 items-center gap-3 text-slate-700"><input type="checkbox" name="convive" value={s} class="h-5 w-5" />{s}</label>
+              ))}
+            </div>
+          </div>
+        </div>
+        <label class="etiqueta">
+          Notas de salud
+          <input type="text" name="notas-salud" placeholder="Tratamientos, alergias, citas pendientes…" class="campo" />
+        </label>
+        <label class="etiqueta">
+          Personalidad
+          <textarea name="personalidad" required class="campo" placeholder="¿Cómo es? ¿Qué le gusta? ¿Qué necesita?"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset class="tarjeta space-y-5 p-7">
+        <legend class="float-left mb-2 w-full font-display text-2xl font-bold text-slate-900">3. Fotos</legend>
+        <label class="flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-periwinkle bg-blue-50/50 px-6 py-10 text-center transition hover:border-sapphire-deep">
+          <Camera class="h-10 w-10 text-sapphire-deep" aria-hidden="true" />
+          <span class="font-display text-lg font-bold text-slate-900">Sube entre 1 y 6 fotos</span>
+          <span class="text-sm text-slate-600">Con buena luz y de cuerpo entero. JPG o PNG.</span>
+          <input type="file" name="fotos" accept="image/*" multiple required class="text-sm text-slate-700 file:me-3 file:rounded-xl file:border-0 file:bg-sapphire-deep file:px-4 file:py-2 file:font-semibold file:text-white" />
+        </label>
+      </fieldset>
+
+      <div class="flex gap-3 rounded-2xl bg-coral-mist/70 p-5 text-sm text-slate-700">
+        <Info class="mt-0.5 h-5 w-5 flex-none text-coral-ember" aria-hidden="true" />
+        <p>
+          Al dar en adopción podrás ver el seguimiento con fotos diarias durante 14 días y pedir fotos cuando quieras.
+          Adoptar en Adopta es siempre gratis: no pidas dinero a cambio de la mascota.
+        </p>
+      </div>
+
+      <label class="flex gap-3 text-sm text-slate-700">
+        <input type="checkbox" name="confirma" required class="mt-0.5 h-5 w-5 flex-none" />
+        Confirmo que soy responsable de esta mascota y que la información es verdadera.
+      </label>
+
+      <button type="submit" class="btn btn-coral w-full py-4 text-lg sm:w-auto">Publicar mascota</button>
+    </form>
+  </section>
+</Layout>

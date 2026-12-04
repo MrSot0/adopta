@@ -1,0 +1,74 @@
+---
+import { Server, Camera, LifeBuoy, Megaphone } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const montos = ['5', '15', '30', '50'];
+const destinos = [
+  { icono: Server, titulo: 'Servidores', texto: 'Mantener la plataforma en línea y rápida.' },
+  { icono: Camera, titulo: 'Fotos de seguimiento', texto: 'Guardar las fotos diarias de cada adopción.' },
+  { icono: LifeBuoy, titulo: 'Equipo de soporte', texto: 'Revisar casos, denuncias y seguimientos atrasados.' },
+  { icono: Megaphone, titulo: 'Difusión', texto: 'Que más personas adopten en lugar de comprar.' },
+];
+---
+
+<Layout title="Donar" description="Apoya a Adopta con una donación.">
+  <PageHeader antetitulo="Sin publicidad, sin comisiones" titulo="Adopta vive de tu apoyo">
+    <p>No cobramos por adoptar ni por publicar. Cada donación mantiene la plataforma y el seguimiento de las adopciones.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12">
+    <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <form class="tarjeta space-y-6 p-7" action="#" method="post">
+        <fieldset>
+          <legend class="font-display text-2xl font-bold text-slate-900">Frecuencia</legend>
+          <div class="mt-3 grid grid-cols-2 gap-3">
+            {['Una vez', 'Cada mes'].map((f, i) => (
+              <label class="flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border-2 border-slate-200 font-semibold text-slate-700 has-checked:border-sapphire-deep has-checked:bg-blue-50 has-checked:text-sapphire-deep">
+                <input type="radio" name="frecuencia" value={f} checked={i === 0} class="sr-only" />{f}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-display text-2xl font-bold text-slate-900">Monto (USD)</legend>
+          <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {montos.map((m, i) => (
+              <label class="flex min-h-16 cursor-pointer items-center justify-center rounded-2xl border-2 border-slate-200 font-display text-2xl font-bold text-slate-800 has-checked:border-coral-sunset has-checked:bg-coral-mist has-checked:text-coral-ember">
+                <input type="radio" name="monto" value={m} checked={i === 1} class="sr-only" />${m}
+              </label>
+            ))}
+          </div>
+          <label class="etiqueta mt-4">
+            Otro monto
+            <input type="number" name="otro" min="1" step="1" inputmode="numeric" placeholder="Ej.: 20" class="campo" />
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-coral w-full py-4 text-lg">Continuar al pago</button>
+        <p class="text-center text-xs text-slate-500">El medio de pago todavía no está conectado.</p>
+      </form>
+
+      <div>
+        <h2 class="font-display text-2xl font-bold text-slate-900">¿En qué se usa tu donación?</h2>
+        <ul class="mt-5 space-y-4">
+          {
+            destinos.map(({ icono: Icono, titulo, texto }) => (
+              <li class="tarjeta flex gap-4 p-5">
+                <span class="grid h-11 w-11 flex-none place-items-center rounded-xl bg-blue-50 text-sapphire-deep">
+                  <Icono class="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="font-semibold text-slate-900">{titulo}</p>
+                  <p class="text-sm text-slate-600">{texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-sm text-slate-600">Publicaremos un informe periódico con el uso de los fondos.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

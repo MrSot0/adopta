@@ -1,0 +1,24 @@
+---
+/** Contenedor de registro e inicio de sesión: foto a un lado, formulario al otro. */
+interface Props {
+  titulo: string;
+  foto: string;
+}
+const { titulo, foto } = Astro.props;
+---
+
+<section class="px-6 py-14">
+  <div class="tarjeta mx-auto grid max-w-5xl overflow-hidden md:grid-cols-[1fr_1.1fr]">
+    <div class="relative hidden md:block">
+      <img src={foto} alt="" width="800" height="1000" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-sapphire-deeper/90 via-sapphire-deep/30 to-transparent"></div>
+      <p class="absolute right-8 bottom-8 left-8 font-display text-3xl leading-tight font-bold text-white">
+        Cada adopción empieza con personas de confianza.
+      </p>
+    </div>
+    <div class="p-8 sm:p-12">
+      <h1 class="font-display text-4xl font-bold text-slate-900">{titulo}</h1>
+      <slot />
+    </div>
+  </div>
+</section>

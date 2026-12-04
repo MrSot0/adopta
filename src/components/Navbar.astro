@@ -6,6 +6,8 @@
  */
 import Logo from './Logo.astro';
 import { enlacesNav } from '../data/navegacion';
+
+const rutaActual = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header
@@ -33,7 +35,7 @@ import { enlacesNav } from '../data/navegacion';
         {
           enlacesNav.map((enlace) => (
             <li>
-              <a class="nav-link" href={enlace.href}>
+              <a class="nav-link" href={enlace.href} aria-current={enlace.href === rutaActual ? 'page' : undefined}>
                 {enlace.label}
               </a>
             </li>
@@ -47,7 +49,7 @@ import { enlacesNav } from '../data/navegacion';
             Iniciar sesión
           </a>
           <a
-            href="/registro"
+            href="/dar-en-adopcion"
             class="rounded-xl bg-sapphire-deep px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md transition hover:bg-sapphire-deeper"
           >
             Dar en adopción
@@ -75,6 +77,13 @@ import { enlacesNav } from '../data/navegacion';
     font-weight: 500;
     color: var(--color-slate-700);
     transition: color 0.15s, background-color 0.15s;
+  }
+  .nav-link[aria-current='page'] {
+    color: var(--color-sapphire-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
   .nav-link:hover {
     color: var(--color-sapphire-deep);

@@ -1,0 +1,78 @@
+---
+// src/components/sections/SeguimientoSection.astro
+import { Camera, Check, BellRing } from '@lucide/astro';
+
+const dias = [
+  { dia: 1, foto: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=200&h=200&q=70' },
+  { dia: 2, foto: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=200&h=200&q=70' },
+  { dia: 3, foto: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=200&h=200&q=70' },
+];
+const puntos = [
+  'Durante 14 días, la nueva familia sube al menos una foto diaria.',
+  'Si falta una foto, Adopta envía un recordatorio; si se repite, soporte revisa el caso.',
+  'Después, quien dio en adopción puede pedir fotos cuando quiera.',
+];
+---
+
+<section id="seguimiento" class="overflow-hidden bg-coral-mist/60 px-6 py-24" aria-labelledby="seguimiento-titulo">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2">
+    <div>
+      <span class="text-sm font-semibold tracking-wider text-coral-ember uppercase">Seguimiento</span>
+      <h2 id="seguimiento-titulo" class="mt-2 font-display text-3xl font-bold text-slate-900 md:text-4xl">
+        La adopción no termina en la entrega
+      </h2>
+      <p class="mt-4 leading-relaxed text-slate-700">
+        Quien dio en adopción sigue viendo cómo está su mascota. Así cuidamos que cada adopción sea responsable y
+        detectamos a tiempo cualquier problema.
+      </p>
+      <ul class="mt-6 space-y-3">
+        {
+          puntos.map((p) => (
+            <li class="flex gap-3 text-slate-700">
+              <span class="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-coral-sunset text-slate-900">
+                <Check class="h-4 w-4" aria-hidden="true" />
+              </span>
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Vista previa ilustrativa del seguimiento -->
+    <figure class="relative mx-auto w-full max-w-sm">
+      <div class="absolute -inset-6 -z-10 rotate-3 rounded-[2.5rem] bg-coral-sunset/30" aria-hidden="true"></div>
+      <div class="tarjeta p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-display text-lg font-bold text-slate-900">Canela con María</p>
+            <p class="text-sm text-slate-500">Día 4 de 14</p>
+          </div>
+          <span class="inline-flex items-center gap-1 rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-ok">
+            <Check class="h-3.5 w-3.5" aria-hidden="true" /> Al día
+          </span>
+        </div>
+        <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Progreso: 4 de 14 días">
+          <div class="h-full w-[28%] rounded-full bg-coral-sunset"></div>
+        </div>
+        <ul class="mt-5 grid grid-cols-4 gap-2">
+          {
+            dias.map((d) => (
+              <li class="relative">
+                <img src={d.foto} alt="" width="200" height="200" loading="lazy" class="aspect-square w-full rounded-xl object-cover" />
+                <span class="absolute bottom-1 left-1 rounded-md bg-white/90 px-1.5 text-[11px] font-semibold text-slate-800">Día {d.dia}</span>
+              </li>
+            ))
+          }
+          <li class="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-coral-sunset text-coral-ember">
+            <Camera class="h-6 w-6" aria-hidden="true" />
+          </li>
+        </ul>
+        <p class="mt-5 flex items-center gap-2 rounded-xl bg-blue-50 px-3 py-2 text-sm text-sapphire-deep">
+          <BellRing class="h-4 w-4 flex-none" aria-hidden="true" /> Lucía pidió una foto nueva de Canela.
+        </p>
+      </div>
+      <figcaption class="sr-only">Ejemplo de la pantalla de seguimiento de una adopción.</figcaption>
+    </figure>
+  </div>
+</section>

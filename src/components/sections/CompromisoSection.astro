@@ -1,0 +1,51 @@
+---
+// src/components/sections/CompromisoSection.astro — el interés social del proyecto.
+import { BadgeCheck, Siren, LifeBuoy } from '@lucide/astro';
+import SectionHeader from '../SectionHeader.astro';
+
+const pilares = [
+  {
+    icono: BadgeCheck,
+    titulo: 'Personas identificables',
+    texto: 'Cada cuenta registra teléfono y correo. Esos datos nunca son públicos, pero permiten actuar si algo sale mal.',
+    enlace: { href: '/privacidad', texto: 'Cómo usamos tus datos' },
+  },
+  {
+    icono: Siren,
+    titulo: 'Tolerancia cero al maltrato',
+    texto: 'Cualquier persona puede reportar un posible caso. Soporte lo revisa y, si corresponde, lo deriva a las autoridades.',
+    enlace: { href: '/reportar', texto: 'Reportar un caso' },
+  },
+  {
+    icono: LifeBuoy,
+    titulo: 'Soporte humano',
+    texto: 'Un equipo revisa los seguimientos atrasados, media entre las partes y atiende tus dudas.',
+    enlace: { href: '/soporte', texto: 'Escribir a soporte' },
+  },
+];
+---
+
+<section class="px-6 py-24" aria-labelledby="compromiso-titulo">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeader id="compromiso-titulo" antetitulo="Nuestro compromiso" titulo="Una comunidad que cuida, no solo que regala">
+      <p>Adopta existe para que cada animal termine en un hogar seguro, no solo en otro lugar.</p>
+    </SectionHeader>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        pilares.map(({ icono: Icono, titulo, texto, enlace }, i) => (
+          <li class:list={['tarjeta flex flex-col p-7', i === 1 && 'border-coral-sunset/40 bg-coral-mist/40']}>
+            <span class:list={['grid h-12 w-12 place-items-center rounded-2xl', i === 1 ? 'bg-coral-sunset text-slate-900' : 'bg-blue-50 text-sapphire-deep']}>
+              <Icono class="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">{titulo}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{texto}</p>
+            <a href={enlace.href} class:list={['mt-5 inline-flex min-h-11 items-center font-semibold hover:underline', i === 1 ? 'text-coral-ember' : 'text-sapphire-deep']}>
+              {enlace.texto} →
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

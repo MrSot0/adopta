@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Estado from '../components/Estado.astro';
+import { tickets } from '../data/gestion';
+
+// Ejemplo: tickets de la persona que inició sesión
+const misTickets = tickets.filter((t) => t.usuario === 'Ana P.' || t.usuario === 'Jorge T.');
+const tonoEstado = { abierto: 'pendiente', 'en-curso': 'info', resuelto: 'ok' } as const;
+const textoEstado = { abierto: 'Abierto', 'en-curso': 'En curso', resuelto: 'Resuelto' };
+---
+
+<Layout title="Soporte" description="Escríbele al equipo de soporte de Adopta.">
+  <PageHeader antetitulo="Ayuda" titulo="¿En qué te ayudamos?">
+    <p>Abre un ticket y el equipo de soporte te responderá por aquí y por correo. Revisa antes las <a href="/#faq" class="font-semibold text-white underline underline-offset-4">preguntas frecuentes</a>.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12">
+    <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <form class="tarjeta space-y-5 p-7" action="#" method="post">
+        <h2 class="font-display text-2xl font-bold text-slate-900">Nuevo ticket</h2>
+        <label class="etiqueta">
+          Tema
+          <select name="categoria" required class="campo">
+            <option value="">Elige una opción</option>
+            <option>Mi cuenta</option>
+            <option>Publicar una mascota</option>
+            <option>Encuentro o adopción</option>
+            <option>Seguimiento de fotos</option>
+            <option>Donaciones</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="etiqueta">
+          Asunto
+          <input type="text" name="asunto" required class="campo" />
+        </label>
+        <label class="etiqueta">
+          Mensaje
+          <textarea name="mensaje" required class="campo"></textarea>
+        </label>
+        <p class="text-sm text-slate-600">
+          ¿Es un posible caso de maltrato? <a href="/reportar" class="font-semibold text-alerta underline underline-offset-2">Repórtalo aquí</a> para que tenga prioridad.
+        </p>
+        <button type="submit" class="btn btn-primario w-full sm:w-auto">Enviar ticket</button>
+      </form>
+
+      <div class="tarjeta p-7">
+        <h2 class="font-display text-2xl font-bold text-slate-900">Mis tickets</h2>
+        <ul class="mt-4 divide-y divide-slate-100">
+          {
+            misTickets.map((t) => (
+              <li class="flex items-start justify-between gap-3 py-4">
+                <div>
+                  <p class="font-semibold text-slate-900">{t.asunto}</p>
+                  <p class="text-sm text-slate-500">{t.id} · {t.actualizado}</p>
+                </div>
+                <Estado tono={tonoEstado[t.estado]}>{textoEstado[t.estado]}</Estado>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

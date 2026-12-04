@@ -1,0 +1,82 @@
+---
+import { Siren, Phone, EyeOff } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { mascotas } from '../data/mascotas';
+---
+
+<Layout title="Reportar maltrato" description="Reporta un posible caso de maltrato o abandono.">
+  <PageHeader antetitulo="Protección animal" titulo="Reportar un posible maltrato">
+    <p>Tu reporte llega al equipo de soporte, que lo revisa y, si corresponde, lo deriva a las autoridades.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12">
+    <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <form class="tarjeta space-y-5 p-7" action="#" method="post" enctype="multipart/form-data">
+        <label class="etiqueta">
+          ¿Qué ocurre?
+          <select name="tipo" required class="campo">
+            <option value="">Elige una opción</option>
+            <option>Maltrato físico</option>
+            <option>Abandono o descuido</option>
+            <option>No cumple el seguimiento</option>
+            <option>Venta o cobro por la mascota</option>
+            <option>Publicación falsa</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label class="etiqueta">
+          Mascota relacionada (si la conoces)
+          <select name="mascota" class="campo" id="mascota">
+            <option value="">No sé / no está en Adopta</option>
+            {mascotas.map((m) => <option value={m.id}>{m.nombre} — {m.zona}</option>)}
+          </select>
+        </label>
+        <label class="etiqueta">
+          Describe lo que viste
+          <textarea name="descripcion" required class="campo" placeholder="Qué pasó, cuándo y dónde."></textarea>
+        </label>
+        <label class="etiqueta">
+          Pruebas (opcional)
+          <input type="file" name="pruebas" accept="image/*,video/*" multiple class="campo file:me-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:font-semibold" />
+          <span class="ayuda block font-normal">Fotos o videos. Nunca te pongas en riesgo para conseguirlas.</span>
+        </label>
+        <fieldset>
+          <legend class="etiqueta">Urgencia</legend>
+          <div class="mt-2 flex flex-wrap gap-3">
+            {['El animal corre peligro ahora', 'Necesita revisión pronto', 'Solo quiero avisar'].map((u, i) => (
+              <label class="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm text-slate-700 has-checked:border-alerta has-checked:bg-alerta-soft">
+                <input type="radio" name="urgencia" value={u} required checked={i === 1} class="h-4 w-4" />{u}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-alerta w-full py-4 text-lg">Enviar reporte</button>
+      </form>
+
+      <aside class="space-y-6">
+        <div class="rounded-3xl bg-alerta-soft p-6 text-alerta">
+          <h2 class="flex items-center gap-2 font-display text-xl font-bold"><Siren class="h-6 w-6" aria-hidden="true" />¿Es una emergencia?</h2>
+          <p class="mt-2 text-sm text-slate-800">
+            Si un animal corre peligro inmediato, llama primero a las autoridades locales o a protección civil. Después,
+            repórtalo aquí para que hagamos seguimiento.
+          </p>
+          <p class="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-900"><Phone class="h-4 w-4" aria-hidden="true" />Número de emergencias: 911</p>
+        </div>
+        <div class="tarjeta p-6">
+          <h2 class="flex items-center gap-2 font-display text-xl font-bold text-slate-900"><EyeOff class="h-5 w-5 text-sapphire-deep" aria-hidden="true" />Tu reporte es confidencial</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            La persona reportada no sabrá quién hizo el reporte. Solo el equipo de soporte y administración puede ver tus datos.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Preselecciona la mascota si se llega desde su ficha (?mascota=luna)
+  const id = new URLSearchParams(location.search).get('mascota');
+  const select = document.querySelector<HTMLSelectElement>('#mascota');
+  if (id && select) select.value = id;
+</script>

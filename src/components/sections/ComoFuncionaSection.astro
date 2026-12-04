@@ -1,0 +1,42 @@
+---
+// src/components/sections/ComoFuncionaSection.astro
+import { UserPlus, Search, MapPin, Camera } from '@lucide/astro';
+import SectionHeader from '../SectionHeader.astro';
+
+const pasos = [
+  { icono: UserPlus, titulo: 'Regístrate', texto: 'Crea tu cuenta con teléfono y correo. Cada adopción queda respaldada por personas reales.' },
+  { icono: Search, titulo: 'Publica o encuentra', texto: 'Registra a la mascota con fotos y datos de salud, o explora las que buscan hogar cerca de ti.' },
+  { icono: MapPin, titulo: 'Conózcanse en persona', texto: 'Coordinen desde la app dónde y cuándo verse, siempre en un lugar público y seguro.' },
+  { icono: Camera, titulo: 'Seguimiento', texto: 'Una foto al día durante dos semanas. Después, las fotos se piden o se comparten cuando quieran.' },
+];
+---
+
+<section id="como-funciona" class="px-6 py-24" aria-labelledby="como-titulo">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeader id="como-titulo" antetitulo="Cómo funciona" titulo="De una publicación a un hogar, en cuatro pasos" centrado>
+      <p class="leading-relaxed">
+        Una red de personas que se ayudan a encontrar hogar para sus mascotas, sin intermediarios ni costos, con un equipo
+        de soporte que acompaña cada caso.
+      </p>
+    </SectionHeader>
+
+    <ol class="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Línea que une los pasos en escritorio -->
+      <div class="absolute top-10 right-[12%] left-[12%] hidden border-t-2 border-dashed border-periwinkle lg:block" aria-hidden="true"></div>
+      {
+        pasos.map(({ icono: Icono, titulo, texto }, i) => (
+          <li class="tarjeta relative flex flex-col items-center p-7 text-center transition hover:shadow-md">
+            <span class="relative grid h-14 w-14 place-items-center rounded-2xl bg-sapphire-deep text-white shadow-md">
+              <Icono class="h-6 w-6" aria-hidden="true" />
+              <span class="absolute -top-2 -right-2 grid h-7 w-7 place-items-center rounded-full bg-coral-sunset font-display text-sm font-bold text-slate-900">
+                {i + 1}
+              </span>
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">{titulo}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

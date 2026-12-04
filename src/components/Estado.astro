@@ -1,0 +1,20 @@
+---
+/** Chip de estado: siempre texto + color, nunca solo color. */
+export type TonoEstado = 'ok' | 'pendiente' | 'alerta' | 'info' | 'coral' | 'neutro';
+interface Props {
+  tono: TonoEstado;
+}
+const { tono } = Astro.props;
+const estilos: Record<TonoEstado, string> = {
+  ok: 'bg-ok-soft text-ok',
+  pendiente: 'bg-pendiente-soft text-pendiente',
+  alerta: 'bg-alerta-soft text-alerta',
+  info: 'bg-blue-50 text-sapphire-deep',
+  coral: 'bg-coral-mist text-coral-ember',
+  neutro: 'bg-slate-100 text-slate-700',
+};
+---
+
+<span class:list={['inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap', estilos[tono]]}>
+  <slot />
+</span>

@@ -5,8 +5,9 @@ export interface EnlaceNav {
 
 /** Enlaces del navbar y del footer. Agrega o quita aquí. */
 export const enlacesNav: EnlaceNav[] = [
-  { label: 'Qué es Adopta', href: '/#que-es' },
-  { label: 'Mascotas cerca', href: '/#mascotas' },
+  { label: 'Mascotas', href: '/mascotas' },
+  { label: 'Cómo funciona', href: '/#como-funciona' },
+  { label: 'Seguimiento', href: '/#seguimiento' },
   { label: 'Preguntas', href: '/#faq' },
-  { label: 'Donar', href: '/#donar' },
+  { label: 'Donar', href: '/donar' },
 ];

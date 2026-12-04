@@ -1,0 +1,93 @@
+---
+import { Camera, Phone, Mail } from '@lucide/astro';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Estado from '../../components/Estado.astro';
+import { tickets, type Prioridad } from '../../data/gestion';
+
+const tonoPrioridad: Record<Prioridad, 'alerta' | 'pendiente' | 'neutro'> = { alta: 'alerta', media: 'pendiente', baja: 'neutro' };
+const tonoEstado = { abierto: 'pendiente', 'en-curso': 'info', resuelto: 'ok' } as const;
+const textoEstado = { abierto: 'Abierto', 'en-curso': 'En curso', resuelto: 'Resuelto' };
+const denuncias = tickets.filter((t) => t.categoria === 'Maltrato');
+const atrasados = [
+  { mascota: 'Canela', adoptante: 'María G.', telefono: '+58 412 000 0010', email: 'maria@ejemplo.com', sinFoto: '1 día', dia: 7 },
+  { mascota: 'Simba', adoptante: 'Raúl F.', telefono: '+58 414 000 0011', email: 'raul@ejemplo.com', sinFoto: '3 días', dia: 9 },
+];
+---
+
+<PanelLayout title="Panel de soporte" rol="soporte" nombre="Sofía D.">
+  <header>
+    <h1 class="font-display text-4xl font-bold text-slate-900">Bandeja de soporte</h1>
+    <p class="mt-1 text-slate-600">Primero las denuncias de maltrato y los seguimientos atrasados.</p>
+  </header>
+
+  <section id="denuncias" aria-labelledby="den-titulo" class="rounded-3xl border border-alerta/30 bg-alerta-soft/60 p-6">
+    <h2 id="den-titulo" class="font-display text-2xl font-bold text-alerta">Denuncias abiertas</h2>
+    <ul class="mt-4 space-y-3">
+      {
+        denuncias.map((t) => (
+          <li class="flex flex-col gap-3 rounded-2xl bg-white p-4 sm:flex-row sm:items-center">
+            <div class="flex-1">
+              <p class="font-semibold text-slate-900">{t.asunto}</p>
+              <p class="text-sm text-slate-500">{t.id} · reportado por {t.usuario} · {t.actualizado}</p>
+            </div>
+            <button type="button" class="btn btn-alerta btn-sm">Tomar caso</button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="seguimientos" aria-labelledby="atr-titulo">
+    <h2 id="atr-titulo" class="font-display text-2xl font-bold text-slate-900">Seguimientos atrasados</h2>
+    <ul class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        atrasados.map((a) => (
+          <li class="tarjeta p-5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="flex items-center gap-2 font-semibold text-slate-900"><Camera class="h-5 w-5 text-coral-ember" aria-hidden="true" />{a.mascota} · día {a.dia}</p>
+              <Estado tono={a.sinFoto === '1 día' ? 'pendiente' : 'alerta'}>Sin foto hace {a.sinFoto}</Estado>
+            </div>
+            <p class="mt-2 text-sm text-slate-600">Adoptante: {a.adoptante}</p>
+            <div class="mt-3 flex flex-wrap gap-2 text-sm">
+              <a href={`tel:${a.telefono.replaceAll(' ', '')}`} class="btn btn-contorno btn-sm"><Phone class="h-4 w-4" aria-hidden="true" />{a.telefono}</a>
+              <a href={`mailto:${a.email}`} class="btn btn-contorno btn-sm"><Mail class="h-4 w-4" aria-hidden="true" />Correo</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="tk-titulo">
+    <h2 id="tk-titulo" class="font-display text-2xl font-bold text-slate-900">Todos los tickets</h2>
+    <div class="tarjeta mt-4 overflow-x-auto">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <thead class="border-b border-slate-100 text-xs text-slate-500 uppercase">
+          <tr>
+            <th scope="col" class="px-5 py-3">Ticket</th>
+            <th scope="col" class="px-5 py-3">Categoría</th>
+            <th scope="col" class="px-5 py-3">Prioridad</th>
+            <th scope="col" class="px-5 py-3">Estado</th>
+            <th scope="col" class="px-5 py-3">Asignado</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {
+            tickets.map((t) => (
+              <tr>
+                <td class="px-5 py-4">
+                  <p class="font-semibold text-slate-900">{t.asunto}</p>
+                  <p class="text-slate-500">{t.id} · {t.usuario} · {t.actualizado}</p>
+                </td>
+                <td class="px-5 py-4 text-slate-700">{t.categoria}</td>
+                <td class="px-5 py-4"><Estado tono={tonoPrioridad[t.prioridad]}>{t.prioridad[0].toUpperCase() + t.prioridad.slice(1)}</Estado></td>
+                <td class="px-5 py-4"><Estado tono={tonoEstado[t.estado]}>{textoEstado[t.estado]}</Estado></td>
+                <td class="px-5 py-4 text-slate-700">{t.asignado ?? <button type="button" class="font-semibold text-sapphire-deep hover:underline">Asignarme</button>}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</PanelLayout>

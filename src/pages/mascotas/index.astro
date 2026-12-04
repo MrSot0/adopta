@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import MascotaCard from '../../components/MascotaCard.astro';
+import { mascotas } from '../../data/mascotas';
+
+const disponibles = mascotas.filter((m) => m.estado !== 'adoptada');
+---
+
+<Layout title="Mascotas en adopción" description="Mascotas que buscan hogar cerca de ti.">
+  <PageHeader antetitulo="Mercado de adopción" titulo="Mascotas buscando hogar">
+    <p>Filtra por lo que buscas y escríbele a quien la cuida para acordar un encuentro.</p>
+  </PageHeader>
+
+  <section class="px-6 py-12" aria-label="Listado de mascotas">
+    <div class="mx-auto max-w-6xl">
+      <form id="filtros" class="tarjeta grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Filtros">
+        <label class="etiqueta">
+          Especie
+          <select name="especie" class="campo">
+            <option value="">Todas</option>
+            <option value="perro">Perros</option>
+            <option value="gato">Gatos</option>
+          </select>
+        </label>
+        <label class="etiqueta">
+          Tamaño
+          <select name="tamano" class="campo">
+            <option value="">Todos</option>
+            <option value="pequeño">Pequeño</option>
+            <option value="mediano">Mediano</option>
+            <option value="grande">Grande</option>
+          </select>
+        </label>
+        <label class="etiqueta">
+          Sexo
+          <select name="sexo" class="campo">
+            <option value="">Ambos</option>
+            <option value="hembra">Hembra</option>
+            <option value="macho">Macho</option>
+          </select>
+        </label>
+        <label class="etiqueta flex flex-col justify-end">
+          <span class="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-4 font-medium text-slate-700">
+            <input type="checkbox" name="solo-disponibles" class="h-5 w-5" />
+            Solo disponibles
+          </span>
+        </label>
+      </form>
+
+      <p id="conteo" class="mt-6 text-sm text-slate-600" aria-live="polite">
+        {disponibles.length} mascotas encontradas
+      </p>
+
+      <ul id="listado" class="mt-4 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          disponibles.map((m) => (
+            <li>
+              <MascotaCard mascota={m} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div id="sin-resultados" class="tarjeta mt-4 p-10 text-center" hidden>
+        <p class="font-display text-xl font-bold text-slate-900">No hay mascotas con esos filtros</p>
+        <p class="mt-2 text-slate-600">Prueba con otros filtros o vuelve en unos días: se publican mascotas nuevas cada semana.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Filtrado en el navegador con los datos de cada tarjeta. Al conectar Supabase, esto pasa a ser una consulta.
+  const form = document.querySelector<HTMLFormElement>('#filtros');
+  const items = [...document.querySelectorAll<HTMLLIElement>('#listado > li')];
+  const conteo = document.querySelector('#conteo');
+  const vacio = document.querySelector<HTMLElement>('#sin-resultados');
+
+  form?.addEventListener('change', () => {
+    const datos = new FormData(form);
+    let visibles = 0;
+    for (const li of items) {
+      const card = li.querySelector<HTMLElement>('article')!.dataset;
+      const ok =
+        (!datos.get('especie') || card.especie === datos.get('especie')) &&
+        (!datos.get('tamano') || card.tamano === datos.get('tamano')) &&
+        (!datos.get('sexo') || card.sexo === datos.get('sexo')) &&
+        (!datos.get('solo-disponibles') || card.estado === 'disponible');
+      li.hidden = !ok;
+      if (ok) visibles++;
+    }
+    if (conteo) conteo.textContent = `${visibles} ${visibles === 1 ? 'mascota encontrada' : 'mascotas encontradas'}`;
+    if (vacio) vacio.hidden = visibles > 0;
+  });
+</script>

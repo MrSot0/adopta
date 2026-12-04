@@ -1,0 +1,100 @@
+---
+import { BadgeCheck, TriangleAlert } from '@lucide/astro';
+import PanelLayout from '../../layouts/PanelLayout.astro';
+import Estado from '../../components/Estado.astro';
+import { usuarios, type Rol } from '../../data/gestion';
+import { mascotas } from '../../data/mascotas';
+
+const roles: { valor: Rol; texto: string }[] = [
+  { valor: 'usuario', texto: 'Usuario' },
+  { valor: 'soporte', texto: 'Soporte' },
+  { valor: 'administrador', texto: 'Administrador' },
+];
+const porRevisar = mascotas.filter((m) => !m.publicadoPor.verificado);
+---
+
+<PanelLayout title="Administración" rol="administrador" nombre="Daniel V.">
+  <header>
+    <h1 class="font-display text-4xl font-bold text-slate-900">Administración</h1>
+    <p class="mt-1 text-slate-600">Usuarios, roles y publicaciones. Cada cambio queda registrado.</p>
+  </header>
+
+  <section aria-labelledby="us-titulo">
+    <h2 id="us-titulo" class="font-display text-2xl font-bold text-slate-900">Usuarios y roles</h2>
+    <div class="tarjeta mt-4 overflow-x-auto">
+      <table class="w-full min-w-[48rem] text-left text-sm">
+        <thead class="border-b border-slate-100 text-xs text-slate-500 uppercase">
+          <tr>
+            <th scope="col" class="px-5 py-3">Persona</th>
+            <th scope="col" class="px-5 py-3">Contacto</th>
+            <th scope="col" class="px-5 py-3">Alta</th>
+            <th scope="col" class="px-5 py-3">Rol</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {
+            usuarios.map((u) => (
+              <tr>
+                <td class="px-5 py-4">
+                  <p class="flex items-center gap-1 font-semibold text-slate-900">
+                    {u.nombre}
+                    {u.verificado ? <BadgeCheck class="h-4 w-4 text-sapphire-deep" aria-label="Verificado" /> : <Estado tono="pendiente">Sin verificar</Estado>}
+                  </p>
+                  <p class="text-slate-500">{u.mascotas} {u.mascotas === 1 ? 'publicación' : 'publicaciones'}</p>
+                </td>
+                <td class="px-5 py-4 text-slate-700">
+                  <p>{u.email}</p>
+                  <p class="text-slate-500">{u.telefono}</p>
+                </td>
+                <td class="px-5 py-4 text-slate-700">{u.alta}</td>
+                <td class="px-5 py-4">
+                  <label class="sr-only" for={`rol-${u.id}`}>Rol de {u.nombre}</label>
+                  <select id={`rol-${u.id}`} class="campo mt-0 min-h-10 py-1.5">
+                    {roles.map((r) => <option value={r.valor} selected={r.valor === u.rol}>{r.texto}</option>)}
+                  </select>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mascotas" aria-labelledby="mod-titulo">
+    <h2 id="mod-titulo" class="font-display text-2xl font-bold text-slate-900">Publicaciones por revisar</h2>
+    <p class="mt-1 text-sm text-slate-600">Mascotas publicadas por cuentas que aún no se verificaron.</p>
+    <ul class="mt-4 space-y-3">
+      {
+        porRevisar.map((m) => (
+          <li class="tarjeta flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
+            <img src={m.foto} alt="" width="80" height="80" loading="lazy" class="h-16 w-16 rounded-xl object-cover" />
+            <div class="flex-1">
+              <a href={`/mascotas/${m.id}`} class="font-semibold text-slate-900 hover:underline">{m.nombre}</a>
+              <p class="flex items-center gap-1 text-sm text-pendiente"><TriangleAlert class="h-4 w-4" aria-hidden="true" />Publicado por {m.publicadoPor.nombre}, cuenta sin verificar</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primario btn-sm">Aprobar</button>
+              <button type="button" class="btn btn-sm text-alerta hover:bg-alerta-soft">Ocultar</button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="ajustes" aria-labelledby="aj-titulo" class="tarjeta p-6">
+    <h2 id="aj-titulo" class="font-display text-2xl font-bold text-slate-900">Ajustes del seguimiento</h2>
+    <form class="mt-4 grid gap-5 sm:grid-cols-2" action="#" method="post">
+      <label class="etiqueta">
+        Días de seguimiento obligatorio
+        <input type="number" name="dias" value="14" min="7" class="campo" />
+      </label>
+      <label class="etiqueta">
+        Alertar a soporte tras días sin foto
+        <input type="number" name="alerta" value="2" min="1" class="campo" />
+      </label>
+      <button type="submit" class="btn btn-primario sm:col-span-2 sm:justify-self-start">Guardar ajustes</button>
+    </form>
+  </section>
+</PanelLayout>

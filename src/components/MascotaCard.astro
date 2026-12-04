@@ -1,5 +1,7 @@
 ---
+import { MapPin } from '@lucide/astro';
 import type { Mascota } from '../data/mascotas';
+import Estado from './Estado.astro';
 
 interface Props {
   mascota: Mascota;
@@ -9,37 +11,48 @@ const { mascota } = Astro.props;
 const sexo = mascota.sexo === 'hembra' ? 'Hembra' : 'Macho';
 ---
 
-<article class="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
-  <div class="relative h-56 overflow-hidden bg-slate-200">
-    {
-      mascota.foto && (
-        <img
-          src={mascota.foto}
-          alt={`${mascota.nombre}, ${mascota.especie} en adopción`}
-          width="600"
-          height="400"
-          loading="lazy"
-          class="h-full w-full object-cover"
-        />
-      )
-    }
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0"
+  data-especie={mascota.especie}
+  data-tamano={mascota.tamano}
+  data-sexo={mascota.sexo}
+  data-estado={mascota.estado}
+>
+  <div class="relative aspect-[4/3] overflow-hidden bg-slate-200">
+    <img
+      src={mascota.foto}
+      alt={`${mascota.nombre}, ${mascota.especie} en adopción`}
+      width="800"
+      height="600"
+      loading="lazy"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+    />
     <span class="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800 backdrop-blur-sm">
       {sexo} • {mascota.edad}
     </span>
-    <span class="absolute top-4 right-4 rounded-full bg-sapphire-deep/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-      a {mascota.distanciaKm.toLocaleString('es')} km
-    </span>
+    {
+      mascota.estado !== 'disponible' && (
+        <span class="absolute top-4 right-4">
+          <Estado tono={mascota.estado === 'adoptada' ? 'ok' : 'pendiente'}>
+            {mascota.estado === 'adoptada' ? 'Adoptada' : 'En proceso'}
+          </Estado>
+        </span>
+      )
+    }
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <h3 class="text-xl font-bold text-slate-800">{mascota.nombre}</h3>
-    <p class="mt-1 text-sm text-slate-500">{mascota.descripcion}</p>
+    <div class="flex items-baseline justify-between gap-3">
+      <h3 class="font-display text-2xl font-bold text-slate-900">{mascota.nombre}</h3>
+      <span class="inline-flex items-center gap-1 text-sm text-slate-500">
+        <MapPin class="h-4 w-4" aria-hidden="true" />
+        {mascota.zona} · {mascota.distanciaKm.toLocaleString('es')} km
+      </span>
+    </div>
+    <p class="mt-1 text-sm text-slate-600">{mascota.descripcion}</p>
     <ul class="mt-4 flex flex-wrap gap-2" aria-label="Características">
       {mascota.rasgos.map((rasgo) => <li class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-sapphire-deep">{rasgo}</li>)}
     </ul>
-    <a
-      href={`/mascotas/${mascota.id}`}
-      class="mt-6 block rounded-xl bg-sapphire-deep py-3 text-center font-semibold text-white transition hover:bg-sapphire-deeper"
-    >
+    <a href={`/mascotas/${mascota.id}`} class="btn btn-primario mt-6 w-full">
       Conocer a {mascota.nombre}
     </a>
   </div>

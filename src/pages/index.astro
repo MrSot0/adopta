@@ -1,25 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import QueEsAdoptaSection from '../components/sections/QueEsAdoptaSection.astro';
+import ComoFuncionaSection from '../components/sections/ComoFuncionaSection.astro';
 import MascotasCercaSection from '../components/sections/MascotasCercaSection.astro';
+import SeguimientoSection from '../components/sections/SeguimientoSection.astro';
+import CompromisoSection from '../components/sections/CompromisoSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
 import DonarSection from '../components/sections/DonarSection.astro';
 ---
 
 <Layout title="Mascotas en adopción cerca de ti">
-  <!-- Sección principal / Hero -->
   <Hero />
-
-  <!-- Qué es Adopta: pasos del proceso -->
-  <QueEsAdoptaSection />
-
-  <!-- Mascotas cerca de ti -->
+  <ComoFuncionaSection />
   <MascotasCercaSection />
-
-  <!-- Preguntas frecuentes -->
+  <SeguimientoSection />
+  <CompromisoSection />
   <FaqSection />
-
-  <!-- Donaciones -->
   <DonarSection />
 </Layout>
