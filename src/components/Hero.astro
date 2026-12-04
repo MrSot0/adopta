@@ -1,0 +1,111 @@
+---
+/**
+ * Hero con carrusel de fotos y fundido (estilo FaunaZulia).
+ * Las fotos son de prueba (Unsplash); reemplazar por fotos propias en /public/images.
+ */
+const fotos = [
+  { src: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=1920&auto=format&fit=crop', alt: '' },
+  { src: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1920&auto=format&fit=crop', alt: '' },
+  { src: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=1920&auto=format&fit=crop', alt: '' },
+];
+
+const pilares = [
+  { valor: 'Gratis', texto: 'Adoptar y publicar' },
+  { valor: '14 días', texto: 'De seguimiento con fotos' },
+  { valor: '100%', texto: 'Comunitario' },
+];
+---
+
+<section
+  class="relative flex min-h-[calc(100dvh-4.5rem)] w-full items-center justify-center overflow-hidden bg-frozen-lake px-6 py-16 text-center"
+  aria-labelledby="hero-titulo"
+>
+  <!-- Carrusel de fondo (decorativo) -->
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    {
+      fotos.map((foto, i) => (
+        <div class:list={['hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out', i === 0 ? 'opacity-100' : 'opacity-0']}>
+          <img
+            src={foto.src}
+            alt={foto.alt}
+            width="1920"
+            height="1280"
+            class="h-full w-full scale-105 object-cover"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            loading={i === 0 ? undefined : 'lazy'}
+          />
+        </div>
+      ))
+    }
+    <!-- Capas de color para que el texto blanco se lea sobre cualquier foto -->
+    <div class="absolute inset-0 z-10 bg-sapphire-deep/45"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-sapphire-deeper/80 via-transparent to-sapphire-deep/40"></div>
+  </div>
+
+  <!-- Destellos decorativos -->
+  <div class="pointer-events-none absolute -top-32 -left-32 z-10 h-96 w-96 rounded-full bg-fresh-sky/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-32 -bottom-32 z-10 h-96 w-96 rounded-full bg-frozen-lake/20 blur-3xl"></div>
+
+  <div class="relative z-20 mx-auto flex max-w-4xl flex-col items-center">
+    <span class="rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+      Adopción responsable P2P
+    </span>
+
+    <h1
+      id="hero-titulo"
+      class="mt-5 font-display text-4xl leading-tight font-extrabold tracking-tight text-white drop-shadow-lg md:text-5xl lg:text-6xl"
+    >
+      Cada mascota merece un <span class="text-frozen-lake">hogar que la cuide</span>
+    </h1>
+
+    <p class="mt-4 max-w-2xl text-base leading-relaxed font-medium text-white drop-shadow-md md:text-lg">
+      Da en adopción o encuentra a tu próximo compañero cerca de ti. Acuerden dónde conocerse desde la app y acompaña su
+      nueva vida con fotos diarias durante las primeras semanas.
+    </p>
+
+    <div class="mt-7 flex flex-wrap justify-center gap-4">
+      <a
+        href="#mascotas"
+        class="rounded-2xl bg-fresh-sky px-7 py-3.5 font-display font-semibold text-slate-900 shadow-xl transition-all duration-300 hover:scale-105 hover:bg-frozen-lake"
+      >
+        Quiero adoptar
+      </a>
+      <a
+        href="/registro"
+        class="rounded-2xl border border-white/30 bg-sapphire-deep/70 px-7 py-3.5 font-display font-semibold text-white shadow-xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white hover:text-sapphire-deep"
+      >
+        Dar en adopción
+      </a>
+    </div>
+
+    <!-- Pilares del servicio (no son métricas: cambiar por cifras reales cuando existan) -->
+    <dl
+      class="mt-9 grid w-full max-w-2xl grid-cols-3 gap-3 rounded-3xl border border-white/20 bg-sapphire-deep/50 px-6 py-4 shadow-2xl backdrop-blur-md sm:gap-6"
+    >
+      {
+        pilares.map((p, i) => (
+          <div class:list={['flex flex-col-reverse text-center', i === 1 && 'border-x border-white/20 px-2']}>
+            <dt class="mt-0.5 text-[11px] font-medium tracking-wider text-periwinkle uppercase md:text-xs">{p.texto}</dt>
+            <dd class="font-display text-xl font-extrabold text-white md:text-3xl">{p.valor}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<script>
+  // Rota las fotos con fundido. No rota si la persona pidió reducir el movimiento.
+  const slides = document.querySelectorAll('.hero-slide');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (slides.length > 1) {
+    let actual = 0;
+    setInterval(() => {
+      if (reducir.matches || document.hidden) return;
+      slides[actual].classList.replace('opacity-100', 'opacity-0');
+      actual = (actual + 1) % slides.length;
+      slides[actual].classList.replace('opacity-0', 'opacity-100');
+    }, 5000);
+  }
+</script>

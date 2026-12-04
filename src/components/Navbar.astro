@@ -1,31 +1,35 @@
 ---
 /**
- * Navbar responsivo: un único <nav>. Si los enlaces no caben se muestran en un
- * popover nativo; si caben, en línea. No hay breakpoint fijo: un script mide la fila.
+ * Navbar con el estilo de FaunaZulia (barra translúcida, se oculta al bajar).
+ * Un único <nav>: si los enlaces no caben se muestran en un popover nativo; si caben, en línea.
+ * No hay breakpoint fijo: un script mide la fila.
  */
 import Logo from './Logo.astro';
 import { enlacesNav } from '../data/navegacion';
 ---
 
-<header class="site-header sticky top-0 z-40 border-b border-line bg-surface-100/95 backdrop-blur">
-  <div class="header-inner mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+<header
+  id="navbar"
+  class="site-header sticky top-0 z-50 border-b border-periwinkle/60 bg-frozen-lake/30 backdrop-blur-md transition-transform duration-300"
+>
+  <div class="header-inner mx-auto flex max-w-6xl items-center gap-4 px-6 py-3">
     <Logo />
 
     <nav class="site-nav ms-auto" aria-label="Principal">
       <button
-        class="menu-button btn btn-ghost"
+        class="menu-button flex h-11 items-center justify-center gap-2 rounded-xl px-3 font-semibold text-sapphire-deep transition hover:bg-periwinkle/40"
         type="button"
         popovertarget="site-menu"
         popovertargetaction="toggle"
         aria-controls="site-menu"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        <svg aria-hidden="true" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
         <span>Menú</span>
       </button>
 
-      <ul id="site-menu" class="site-menu rounded-lg border border-line bg-surface-300 p-2 text-ink" popover="auto">
+      <ul id="site-menu" class="site-menu" popover="auto">
         {
           enlacesNav.map((enlace) => (
             <li>
@@ -36,8 +40,18 @@ import { enlacesNav } from '../data/navegacion';
           ))
         }
         <li class="nav-actions">
-          <a class="nav-link" href="/ingresar">Ingresar</a>
-          <a class="btn btn-accent" href="/dar-en-adopcion">Dar en adopción</a>
+          <a
+            href="/login"
+            class="rounded-xl px-3 py-2.5 text-center text-sm font-semibold text-sapphire-deep transition hover:bg-periwinkle/30"
+          >
+            Iniciar sesión
+          </a>
+          <a
+            href="/registro"
+            class="rounded-xl bg-sapphire-deep px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md transition hover:bg-sapphire-deeper"
+          >
+            Dar en adopción
+          </a>
         </li>
       </ul>
     </nav>
@@ -52,24 +66,28 @@ import { enlacesNav } from '../data/navegacion';
   }
 
   .nav-link {
-    display: block;
-    padding: 0.625rem 0.875rem;
-    border-radius: var(--radius-md);
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate-700);
+    transition: color 0.15s, background-color 0.15s;
   }
   .nav-link:hover {
-    background: var(--surface-200);
+    color: var(--color-sapphire-deep);
+    background: rgb(from var(--color-periwinkle) r g b / 0.3);
   }
 
   .nav-actions {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.625rem;
     margin-block-start: 0.5rem;
-    padding-block-start: 0.5rem;
-    border-block-start: 1px solid var(--line);
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid rgb(from var(--color-periwinkle) r g b / 0.6);
   }
 
   /* Diseño estrecho: menú en popover anclado al botón */
@@ -82,15 +100,21 @@ import { enlacesNav } from '../data/navegacion';
       position: fixed;
       inset: auto;
       /* Fallback sin anchor positioning: aproximadamente el alto del header */
-      inset-block-start: 4.5rem;
+      inset-block-start: 4.75rem;
       inset-block-start: anchor(--menu-button bottom);
       inset-inline-end: 1rem;
-      inline-size: min(80dvw, 20rem);
+      inline-size: min(85dvw, 20rem);
       max-inline-size: calc(100dvw - 2rem);
       block-size: fit-content;
       max-block-size: calc(100dvh - 6rem);
-      margin: 0.5rem 0 0;
+      margin: 0.75rem 0 0;
       overflow: auto;
+      padding: 0.75rem;
+      border: 1px solid rgb(from var(--color-periwinkle) r g b / 0.6);
+      border-radius: 1.5rem;
+      background: rgb(from var(--color-white-smoke) r g b / 0.97);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
     }
   }
 
@@ -120,6 +144,7 @@ import { enlacesNav } from '../data/navegacion';
       margin: 0;
       padding: 0;
       border: 0;
+      border-radius: 0;
       background: transparent;
       box-shadow: none;
     }
@@ -131,7 +156,7 @@ import { enlacesNav } from '../data/navegacion';
     .nav-actions {
       flex-direction: row;
       align-items: center;
-      margin: 0 0 0 0.5rem;
+      margin: 0 0 0 0.75rem;
       padding: 0;
       border: 0;
     }
@@ -143,7 +168,7 @@ import { enlacesNav } from '../data/navegacion';
 
   @media (prefers-reduced-motion: no-preference) {
     .site-menu:is(:popover-open, .\:popover-open) {
-      transition: opacity 0.15s, translate 0.15s, display 0.15s, overlay 0.15s;
+      transition: opacity 0.2s, translate 0.2s, display 0.2s, overlay 0.2s;
       transition-behavior: allow-discrete;
 
       @starting-style {
@@ -153,9 +178,9 @@ import { enlacesNav } from '../data/navegacion';
     }
   }
 
-  @media (forced-colors: active) {
-    .site-menu {
-      border: 1px solid CanvasText;
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
     }
   }
 </style>
@@ -171,6 +196,7 @@ import { enlacesNav } from '../data/navegacion';
   const menu = header?.querySelector<HTMLElement>('.site-menu');
 
   if (header && inner && menu) {
+    // --- Layout: en línea si cabe, popover si no ---
     let lastWidth = 0;
 
     const update = () => {
@@ -196,16 +222,31 @@ import { enlacesNav } from '../data/navegacion';
       requestAnimationFrame(() => header.classList.remove('is-measuring'));
     };
 
-    // Cierra el menú al elegir un enlace (navegación dentro de la página).
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    observer.observe(menu);
+    update();
+
+    // Cierra el menú al elegir un enlace.
     menu.addEventListener('click', (event) => {
       if ((event.target as Element).closest('a') && menu.matches(':popover-open')) {
         menu.hidePopover();
       }
     });
 
-    const observer = new ResizeObserver(update);
-    observer.observe(header);
-    observer.observe(menu);
-    update();
+    // --- Ocultar al bajar, mostrar al subir (no se oculta con el menú abierto) ---
+    let lastScrollY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY;
+        const hide = y > lastScrollY && y > 80 && !menu.matches(':popover-open');
+        header.classList.toggle('-translate-y-full', hide);
+        lastScrollY = y;
+      },
+      { passive: true },
+    );
+    // Si un enlace recibe foco con teclado, la barra vuelve a mostrarse.
+    header.addEventListener('focusin', () => header.classList.remove('-translate-y-full'));
   }
 </script>

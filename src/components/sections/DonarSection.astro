@@ -1,0 +1,46 @@
+---
+// src/components/sections/DonarSection.astro
+// Montos y enlaces de ejemplo hasta integrar un medio de pago.
+const montos = [
+  { valor: '5', detalle: 'Cubre el alojamiento de las fotos de seguimiento de una adopción.' },
+  { valor: '15', detalle: 'Sostiene una semana de atención de soporte.' },
+  { valor: '30', detalle: 'Ayuda a mantener la plataforma en línea un mes.' },
+];
+---
+
+<section id="donar" class="px-6 py-20" aria-labelledby="donar-titulo">
+  <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-sapphire-deep px-8 py-12 text-white shadow-xl sm:px-12">
+    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-fresh-sky/30 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-electric-sapphire/50 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-center">
+      <div>
+        <span class="text-sm font-semibold tracking-wider text-frozen-lake uppercase">Sin publicidad, sin comisiones</span>
+        <h2 id="donar-titulo" class="mt-2 font-display text-3xl font-bold md:text-4xl">Adopta vive de tu apoyo</h2>
+        <p class="mt-4 leading-relaxed text-periwinkle">
+          No cobramos por adoptar. Las donaciones pagan los servidores, el almacenamiento de fotos y al equipo que da
+          seguimiento a los casos. Publicaremos en qué se usa cada aporte.
+        </p>
+      </div>
+
+      <div>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          {
+            montos.map((monto) => (
+              <li class="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-md">
+                <span class="font-display text-3xl font-extrabold text-white">${monto.valor}</span>
+                <p class="mt-1 text-sm text-periwinkle">{monto.detalle}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="/donar"
+          class="mt-6 inline-flex rounded-2xl bg-fresh-sky px-7 py-3.5 font-display font-semibold text-slate-900 shadow-xl transition-all duration-300 hover:scale-105 hover:bg-frozen-lake"
+        >
+          Donar ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FloatingButtons from '../components/FloatingButtons.astro';
 
 interface Props {
   title: string;
@@ -8,33 +11,38 @@ interface Props {
 
 const {
   title,
-  description = 'Adopta: plataforma comunitaria para dar y encontrar mascotas en adopción, con seguimiento después de la adopción.',
+  description = 'Adopta — plataforma comunitaria para dar y encontrar mascotas en adopción, con seguimiento después de la adopción.',
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Evita el destello de tema incorrecto antes de cargar el CSS -->
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content={description} />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title} · Adopta</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap"
     />
-    <title>{title}</title>
   </head>
-  <body class="min-h-dvh">
+  <body class="flex min-h-screen flex-col">
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-surface-300 focus:px-4 focus:py-2"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:font-semibold"
       >Saltar al contenido</a
     >
-    <slot />
+    <Navbar />
+    <main id="contenido" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingButtons />
   </body>
 </html>

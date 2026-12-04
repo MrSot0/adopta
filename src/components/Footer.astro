@@ -1,21 +1,53 @@
 ---
 import Logo from './Logo.astro';
-const anio = new Date().getFullYear();
+import { enlacesNav } from '../data/navegacion';
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-10 sm:px-6">
+<footer class="bg-sapphire-deep text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+    <!-- Columna 1: Marca -->
     <div>
-      <Logo />
-      <p class="mt-2 text-sm text-muted">Mascotas que encuentran hogar, con seguimiento y comunidad.</p>
+      <Logo variante="blanco" />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-periwinkle">
+        Plataforma comunitaria y sin fines de lucro para dar y encontrar mascotas en adopción, con seguimiento después de
+        la adopción.
+      </p>
     </div>
-    <nav aria-label="Pie de página">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
-        <li><a href="/reportar" class="text-danger">Reportar maltrato</a></li>
-        <li><a href="/soporte" class="text-ink">Soporte</a></li>
-        <li><a href="/privacidad" class="text-ink">Privacidad</a></li>
+
+    <!-- Columna 2: Navegación (la misma lista del navbar) -->
+    <div>
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Navegación</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-periwinkle">
+        {
+          enlacesNav.map((enlace) => (
+            <li>
+              <a href={enlace.href} class="transition-colors hover:text-white">
+                {enlace.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
-    </nav>
-    <p class="w-full text-sm text-muted">© {anio} Adopta. Proyecto sin fines de lucro.</p>
+    </div>
+
+    <!-- Columna 3: Ayuda -->
+    <div>
+      <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-white">Ayuda</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-periwinkle">
+        <li><a href="/soporte" class="transition-colors hover:text-white">Soporte</a></li>
+        <li><a href="/privacidad" class="transition-colors hover:text-white">Privacidad y datos</a></li>
+        <li>
+          <a href="/reportar" class="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-frozen-lake">
+            Reportar maltrato
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-periwinkle/30 px-6 py-5 text-xs text-periwinkle sm:flex-row">
+    <p>© {year} Adopta — Proyecto sin fines de lucro</p>
   </div>
 </footer>
